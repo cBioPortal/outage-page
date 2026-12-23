@@ -78,6 +78,7 @@
   }
   .status--outage { background: var(--out-bg); color: var(--out-ink); }
   .status--operational { background: var(--ok-bg); color: var(--ok-ink); }
+  .status--degraded { background: var(--warn-bg); color: var(--warn-ink); }
   .contact { margin-top: 28px; color: var(--muted); font-size: 15px; }
   a { color: var(--accent); }
   footer { border-top: 1px solid var(--line); background: var(--card); }
@@ -170,7 +171,7 @@
   </header>
   <main class="wrap">
     <h1>Service status</h1>
-    <p class="intro">Current availability of the cBioPortal public website and application programming interface (API).</p>
+    <p class="intro">Current availability of the cBioPortal websites and application programming interface (API).</p>
 
     <section class="notice" aria-labelledby="incident-title">
       <span class="notice-symbol" aria-hidden="true">!</span>
@@ -195,6 +196,13 @@
           <div>
             <h3>cBioPortal API</h3>
             <p>Programmatic access to studies and molecular data</p>
+          </div>
+          <span class="status status--outage">Unavailable</span>
+        </article>
+        <article class="service">
+          <div>
+            <h3>cBioPortal MSK Portal</h3>
+            <p>Internal portal at cbioportal.mskcc.org</p>
           </div>
           <span class="status status--outage">Unavailable</span>
         </article>
