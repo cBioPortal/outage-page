@@ -89,10 +89,8 @@
   .status--outage { background: var(--out-bg); color: var(--out-ink); }
   .status--operational { background: var(--ok-bg); color: var(--ok-ink); }
   .status--degraded { background: var(--warn-bg); color: var(--warn-ink); }
-  .contact {
-    margin-top: 28px; color: var(--muted); font-size: 15px;
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
+  .contact { margin-top: 28px; color: var(--muted); font-size: 15px; }
+  .contact .sep { margin: 0 8px; }
   a { color: var(--accent); }
   footer { border-top: 1px solid var(--line); background: var(--card); }
   footer .wrap { padding: 18px 16px; color: var(--muted); font-size: 14px; }
@@ -247,8 +245,7 @@
         </article>
       </div>
       <p class="contact">
-        <span>Questions: <a href="mailto:cbioportal@googlegroups.com">cbioportal@googlegroups.com</a></span>
-        <a class="donate" href="https://abqwvktl.donorsupport.co/page/FUNFLDNZDHK" target="_blank" rel="noopener">Donate</a>
+        Questions: <a href="mailto:cbioportal@googlegroups.com">cbioportal@googlegroups.com</a><span class="sep" aria-hidden="true">|</span><a href="https://abqwvktl.donorsupport.co/page/FUNFLDNZDHK" target="_blank" rel="noopener">Donate</a>
       </p>
     </section>
   </main>
