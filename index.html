@@ -67,9 +67,19 @@
   .section h2 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
   .services { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
   .service {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 16px 20px; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px) 120px;
+    align-items: center; gap: 16px; padding: 16px 20px; border-top: 1px solid var(--line);
   }
+  .service--head {
+    padding-top: 10px; padding-bottom: 10px; font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .service--head span:last-child { text-align: right; }
+  .alt { font-size: 14px; }
+  .alt a { font-weight: 600; word-break: break-word; }
+  .alt small { display: block; color: var(--muted); font-size: 13px; }
+  .alt--none { color: var(--muted); }
+  .service .status { justify-self: end; }
   .service:first-child { border-top: 0; }
   .service h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
   .service p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -80,12 +90,22 @@
   .status--operational { background: var(--ok-bg); color: var(--ok-ink); }
   .status--degraded { background: var(--warn-bg); color: var(--warn-ink); }
   .contact { margin-top: 28px; color: var(--muted); font-size: 15px; }
+  .donate {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+    padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--ink); font-weight: 600; text-decoration: none;
+  }
+  .donate:hover { border-color: #cd1c3d; }
+  .donate svg { width: 18px; height: 18px; fill: #cd1c3d; flex: none; }
   a { color: var(--accent); }
   footer { border-top: 1px solid var(--line); background: var(--card); }
   footer .wrap { padding: 18px 16px; color: var(--muted); font-size: 14px; }
   @media (max-width: 560px) {
     .header-label { padding-left: 0; border-left: 0; }
-    .service { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .service { grid-template-columns: 1fr; gap: 8px; }
+    .service--head { display: none; }
+    .service .status { justify-self: start; }
+    .alt--none { display: none; }
     h1 { font-size: 23px; }
   }
 </style>
@@ -178,6 +198,7 @@
       <div>
         <h2 id="incident-title">Temporary outage</h2>
         <p>cBioPortal is currently unavailable. We are working to restore service and expect to be back shortly.</p>
+        <p>A temporary read-only portal is available at <a href="https://www.restore.cbioportal.org/">www.restore.cbioportal.org</a>. Sign-in and saved links (virtual studies, group comparisons) are not available there.</p>
         <p>We apologize for the inconvenience and appreciate your patience. Further updates will be posted here as information becomes available.</p>
       </div>
     </section>
@@ -185,11 +206,15 @@
     <section class="section" aria-labelledby="services-title">
       <h2 id="services-title">Service availability</h2>
       <div class="services">
+        <div class="service service--head" aria-hidden="true">
+          <span>Service</span><span>Temporary alternative</span><span>Status</span>
+        </div>
         <article class="service">
           <div>
             <h3>cBioPortal Website</h3>
             <p>Public website at www.cbioportal.org</p>
           </div>
+          <span class="alt"><a href="https://www.restore.cbioportal.org/">www.restore.cbioportal.org</a><small>Read-only, no sign-in</small></span>
           <span class="status status--outage">Unavailable</span>
         </article>
         <article class="service">
@@ -197,6 +222,7 @@
             <h3>cBioPortal API</h3>
             <p>Programmatic access to studies and molecular data</p>
           </div>
+          <span class="alt alt--none">&mdash;</span>
           <span class="status status--outage">Unavailable</span>
         </article>
         <article class="service">
@@ -204,6 +230,7 @@
             <h3>cBioPortal MSK Portal</h3>
             <p>Internal portal at cbioportal.mskcc.org</p>
           </div>
+          <span class="alt alt--none">&mdash;</span>
           <span class="status status--outage">Unavailable</span>
         </article>
         <article class="service">
@@ -211,6 +238,7 @@
             <h3>AACR Project GENIE</h3>
             <p>Registry portal at genie.cbioportal.org</p>
           </div>
+          <span class="alt alt--none">&mdash;</span>
           <span class="status status--outage">Unavailable</span>
         </article>
         <article class="service">
@@ -218,20 +246,17 @@
             <h3>Data Hub</h3>
             <p>Public study file downloads at datahub.assets.cbioportal.org</p>
           </div>
+          <span class="alt"><a href="https://huggingface.co/datasets/cBioPortal/publicDatabase">Hugging Face mirror</a><small>Same public study files</small></span>
           <span class="status status--outage">Unavailable</span>
-        </article>
-        <article class="service">
-          <div>
-            <h3>Data Hub on Hugging Face</h3>
-            <p>Public study files are available from
-              <a href="https://huggingface.co/datasets/cBioPortal/publicDatabase">huggingface.co/datasets/cBioPortal/publicDatabase</a></p>
-          </div>
-          <span class="status status--operational">Operational</span>
         </article>
       </div>
       <p class="contact">
         Questions: <a href="mailto:cbioportal@googlegroups.com">cbioportal@googlegroups.com</a>
       </p>
+      <a class="donate" href="https://abqwvktl.donorsupport.co/page/FUNFLDNZDHK" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Donate to cBioPortal
+      </a>
     </section>
   </main>
   <footer>
