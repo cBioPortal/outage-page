@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporary outage</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --ink: #1c2733;
+    --muted: #5a6b7c;
+    --line: #dde3ea;
+    --accent: #2b6ca3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11171d;
+      --card: #1a222b;
+      --ink: #e8edf2;
+      --muted: #9aa9b8;
+      --line: #2b3742;
+      --accent: #6fb3e0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11171d;
+    --card: #1a222b;
+    --ink: #e8edf2;
+    --muted: #9aa9b8;
+    --line: #2b3742;
+    --accent: #6fb3e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    max-width: 620px;
+    width: 100%;
+    padding: 40px;
+  }
+  .brand {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 24px;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+  p { color: var(--muted); margin: 0 0 16px; }
+  a { color: var(--accent); }
+  .note {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .diag {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .diag :is(h2, h3) { font-size: 13px; margin: 0 0 6px; }
+  @media (max-width: 480px) {
+    .card { padding: 28px 20px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="brand">cBioPortal</p>
+    <h1>Temporary outage</h1>
+    <p>
+      cBioPortal is currently unavailable. We are working to restore service and
+      expect to be back shortly.
+    </p>
+    <p>
+      Public study files stay available for download from
+      <a href="https://datahub.assets.cbioportal.org/">datahub.assets.cbioportal.org</a>,
+      and the data sets themselves are on
+      <a href="https://github.com/cBioPortal/datahub">GitHub</a>.
+    </p>
+    <div class="note">
+      <p style="margin:0">
+        For updates, see the
+        <a href="https://groups.google.com/g/cbioportal">cBioPortal mailing list</a>.
+        Questions: <a href="mailto:cbioportal@googlegroups.com">cbioportal@googlegroups.com</a>
+      </p>
+    </div>
+    <div class="diag">::CLOUDFLARE_ERROR_500S_BOX::</div>
+  </main>
+</body>
+</html>
