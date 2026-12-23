@@ -73,6 +73,10 @@
     border-top: 1px solid var(--line);
     font-size: 14px;
   }
+  /* Cloudflare requires this placeholder in the page it serves as the custom
+     error page. It is replaced with the error code and ray ID, which stay in
+     the HTML source for support without showing on the page. */
+  .diag { display: none; }
   @media (max-width: 480px) {
     .card { padding: 28px 20px; }
     h1 { font-size: 22px; }
@@ -96,6 +100,7 @@
         Questions: <a href="mailto:cbioportal@googlegroups.com">cbioportal@googlegroups.com</a>
       </p>
     </div>
+    <div class="diag">::CLOUDFLARE_ERROR_500S_BOX::</div>
   </main>
 </body>
 </html>
