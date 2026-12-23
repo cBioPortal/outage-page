@@ -83,6 +83,10 @@
   .alt .label { display: block; font-weight: 600; font-size: 13px; color: var(--ink); }
   .service .status { justify-self: end; }
   .service:first-child { border-top: 0; }
+  .service--sub { border-top-style: dashed; }
+  .service--sub > div:first-child { padding-left: 24px; }
+  .service--sub h3 { font-size: 15px; }
+  .service--sub h3::before { content: "\21B3"; color: var(--muted); margin: 0 8px 0 -22px; }
   .service h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
   .service p { margin: 0; font-size: 14px; color: var(--muted); }
   .status {
@@ -193,7 +197,7 @@
       <span class="notice-symbol" aria-hidden="true">!</span>
       <div>
         <h2 id="incident-title">Limited service</h2>
-        <p><a href="https://www.cbioportal.org/">www.cbioportal.org</a>, the API and the MCP server are back after an outage. The website and API still have limited functionality; the table below lists what is not working yet. We are working to restore the rest.</p>
+        <p><a href="https://www.cbioportal.org/">www.cbioportal.org</a>, the API and the MCP server are back after an outage. The website still has limited functionality; the table below lists what is not working yet. We are working to restore the rest.</p>
         <p>We apologize for the inconvenience and appreciate your patience. Further updates will be posted here as information becomes available.</p>
       </div>
     </section>
@@ -222,18 +226,31 @@
             <h3>cBioPortal API</h3>
             <p>Programmatic access to studies and molecular data</p>
           </div>
-          <span class="alt"><span class="label">Not working yet</span><ul>
-            <li>Data access tokens (private studies)</li>
-            <li>Sessions and saved links from before the outage</li>
-          </ul></span>
-          <span class="status status--degraded">Limited</span>
+          <span class="alt"><small>api.cbioportal.org, same endpoints as before</small></span>
+          <span class="status status--operational">Available</span>
         </article>
         <article class="service">
           <div>
             <h3>cBioPortal MCP Server</h3>
             <p>Connect AI assistants to cBioPortal at mcp.cbioportal.org</p>
           </div>
+          <span class="alt alt--none">&mdash;</span>
+          <span class="status status--operational">Available</span>
+        </article>
+        <article class="service service--sub">
+          <div>
+            <h3>Database MCP</h3>
+            <p>mcp.cbioportal.org/db/mcp, with Google sign-in</p>
+          </div>
           <span class="alt"><small>Data from the 9 Dec 2026 build</small></span>
+          <span class="status status--operational">Available</span>
+        </article>
+        <article class="service service--sub">
+          <div>
+            <h3>Navigator MCP</h3>
+            <p>mcp.cbioportal.org/navigator/mcp, builds links into cBioPortal</p>
+          </div>
+          <span class="alt alt--none">&mdash;</span>
           <span class="status status--operational">Available</span>
         </article>
         <article class="service">
