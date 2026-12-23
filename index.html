@@ -79,6 +79,8 @@
   .alt a { font-weight: 600; word-break: break-word; }
   .alt small { display: block; color: var(--muted); font-size: 13px; }
   .alt--none { color: var(--muted); }
+  .alt ul { margin: 2px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+  .alt .label { display: block; font-weight: 600; font-size: 13px; color: var(--ink); }
   .service .status { justify-self: end; }
   .service:first-child { border-top: 0; }
   .service h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
@@ -190,9 +192,8 @@
     <section class="notice" aria-labelledby="incident-title">
       <span class="notice-symbol" aria-hidden="true">!</span>
       <div>
-        <h2 id="incident-title">Temporary outage</h2>
-        <p>cBioPortal is currently unavailable. We are working to restore service and expect to be back shortly.</p>
-        <p>A temporary read-only portal is available at <a href="https://www.restore.cbioportal.org/">www.restore.cbioportal.org</a>. Sign-in and saved links (virtual studies, group comparisons) are not available there.</p>
+        <h2 id="incident-title">Limited service</h2>
+        <p><a href="https://www.cbioportal.org/">www.cbioportal.org</a>, the API and the MCP server are back with limited functionality after an outage. The table below lists what is not working yet. We are working to restore the rest.</p>
         <p>We apologize for the inconvenience and appreciate your patience. Further updates will be posted here as information becomes available.</p>
       </div>
     </section>
@@ -201,31 +202,43 @@
       <h2 id="services-title">Service availability</h2>
       <div class="services">
         <div class="service service--head" aria-hidden="true">
-          <span>Service</span><span>Temporary alternative</span><span>Status</span>
+          <span>Service</span><span>Not working / alternative</span><span>Status</span>
         </div>
         <article class="service">
           <div>
             <h3>cBioPortal Website</h3>
             <p>Public website at www.cbioportal.org</p>
           </div>
-          <span class="alt"><a href="https://www.restore.cbioportal.org/">www.restore.cbioportal.org</a><small>Read-only, no sign-in</small></span>
-          <span class="status status--outage">Unavailable</span>
+          <span class="alt"><span class="label">Not working yet</span><ul>
+            <li>Sign-in and private studies</li>
+            <li>Saved links, virtual studies and group comparisons from before the outage</li>
+            <li>Mutations tab, OncoKB and hotspot annotations</li>
+            <li>New shared links stop working when the site restarts</li>
+          </ul></span>
+          <span class="status status--degraded">Limited</span>
         </article>
         <article class="service">
           <div>
             <h3>cBioPortal API</h3>
             <p>Programmatic access to studies and molecular data</p>
           </div>
-          <span class="alt"><a href="https://api.restore.cbioportal.org/api/">api.restore.cbioportal.org/api</a><small>Read-only, same endpoints</small></span>
-          <span class="status status--outage">Unavailable</span>
+          <span class="alt"><span class="label">Not working yet</span><ul>
+            <li>Data access tokens (private studies)</li>
+            <li>Sessions and saved links from before the outage</li>
+          </ul></span>
+          <span class="status status--degraded">Limited</span>
         </article>
         <article class="service">
           <div>
             <h3>cBioPortal MCP Server</h3>
             <p>Connect AI assistants to cBioPortal at mcp.cbioportal.org</p>
           </div>
-          <span class="alt"><a href="https://docs.cbioportal.org/ai-integrations/mcp/">mcp.restore.cbioportal.org/db/mcp</a><small>Also navigator.restore.cbioportal.org/mcp</small></span>
-          <span class="status status--outage">Unavailable</span>
+          <span class="alt"><span class="label">Not working yet</span><ul>
+            <li>Google sign-in</li>
+            <li>/navigator has moved to navigator.restore.cbioportal.org/mcp</li>
+            <li>Data is frozen at its 9 Dec 2026 build</li>
+          </ul></span>
+          <span class="status status--degraded">Limited</span>
         </article>
         <article class="service">
           <div>
